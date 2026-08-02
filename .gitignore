@@ -1,0 +1,17 @@
+# Target build output
+target/
+*.class
+
+# IDE and Project configuration
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

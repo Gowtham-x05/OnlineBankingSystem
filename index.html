@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Global Bank | Next-Gen Online Banking System</title>
+  <meta name="description" content="A complete, professional Online Banking System with secure authentication, atomic transfers, real-time balance tracking, and admin controls.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/modals.css">
+
+  <!-- Application Script Module -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="container">
+    <nav class="navbar">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon">⚡</div>
+        <span>APEX<span class="gradient-text">BANK</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <!-- Logged in User Profile Info -->
+        <div id="nav-user-info" class="hidden" style="display: flex; align-items: center; gap: 1rem;">
+          <div style="text-align: right;">
+            <div id="nav-user-name" style="font-weight: 700; font-size: 0.95rem;">John Doe</div>
+            <div id="nav-user-role" class="badge badge-active" style="font-size: 0.65rem;">CUSTOMER</div>
+          </div>
+          <button id="nav-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+
+        <!-- Logged out Auth Actions -->
+        <div id="nav-auth-actions" style="display: flex; gap: 0.75rem;">
+          <button id="open-register-btn" class="btn btn-primary btn-sm">Open Account</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- ====================================================================
+         1. LANDING & AUTHENTICATION VIEW
+         ==================================================================== -->
+    <section id="landing-view" class="hero-section">
+      <div>
+        <div class="badge badge-active" style="margin-bottom: 1.25rem;">✨ Secure Banking System v1.0</div>
+        <h1 class="hero-title">Experience <span class="gradient-text">Next-Gen</span> Online Banking.</h1>
+        <p class="hero-desc">
+          Manage your accounts, transfer funds instantly, track transactions, and perform safe deposit & withdrawal operations with enterprise-grade security.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button id="hero-register-btn" class="btn btn-primary">Create New Account ➔</button>
+        </div>
+
+        <!-- Quick Demo Credentials Box -->
+        <div class="glass-panel" style="margin-top: 2.5rem; padding: 1.25rem; font-size: 0.85rem; border-left: 3px solid var(--accent-cyan);">
+          <div style="font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.35rem;">🔑 Quick Test Demo Credentials:</div>
+          <div>• <strong>Customer 1</strong>: Username: <code style="color:var(--text-primary);">john_doe</code> | Password: <code style="color:var(--text-primary);">User@123</code></div>
+          <div>• <strong>Customer 2</strong>: Username: <code style="color:var(--text-primary);">jane_smith</code> | Password: <code style="color:var(--text-primary);">User@123</code></div>
+          <div>• <strong>Admin Portal</strong>: Username: <code style="color:var(--text-primary);">admin</code> | Password: <code style="color:var(--text-primary);">Admin@123</code></div>
+        </div>
+      </div>
+
+      <!-- Auth Glass Card (Login Tabs) -->
+      <div class="glass-panel hero-auth-card">
+        <div class="auth-tabs">
+          <div id="tab-customer-login" class="auth-tab active">Customer Login</div>
+          <div id="tab-admin-login" class="auth-tab">Admin Login</div>
+        </div>
+
+        <!-- Customer Login Form -->
+        <form id="form-customer-login">
+          <div class="form-group">
+            <label for="login-cust-username" class="form-label">Username</label>
+            <input type="text" id="login-cust-username" class="form-control" placeholder="e.g. john_doe" required value="john_doe">
+          </div>
+          <div class="form-group">
+            <label for="login-cust-password" class="form-label">Password</label>
+            <input type="password" id="login-cust-password" class="form-control" placeholder="••••••••" required value="User@123">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top: 1rem;">Sign In to Customer Dashboard ➔</button>
+        </form>
+
+        <!-- Admin Login Form (Hidden by Default) -->
+        <form id="form-admin-login" class="hidden">
+          <div class="form-group">
+            <label for="login-admin-username" class="form-label">Admin Username</label>
+            <input type="text" id="login-admin-username" class="form-control" placeholder="admin" required value="admin">
+          </div>
+          <div class="form-group">
+            <label for="login-admin-password" class="form-label">Admin Password</label>
+            <input type="password" id="login-admin-password" class="form-control" placeholder="••••••••" required value="Admin@123">
+          </div>
+          <button type="submit" class="btn btn-accent btn-full" style="margin-top: 1rem;">Authenticate Admin Controls ➔</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. CUSTOMER DASHBOARD VIEW
+         ==================================================================== -->
+    <section id="customer-dashboard" class="dashboard-layout hidden">
+      <div class="dashboard-header">
+        <div>
+          <h2 class="user-welcome">Welcome back, <span id="dash-user-name" class="gradient-text">Customer</span> 👋</h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Customer Account ID: #<span id="dash-user-id">1</span></p>
+        </div>
+      </div>
+
+      <!-- Account Summary Cards -->
+      <div class="stats-grid">
+        <!-- Account Balance Card -->
+        <div class="glass-panel stat-card">
+          <div class="stat-label">
+            <span>AVAILABLE BALANCE</span>
+            <button id="toggle-balance-vis" class="copy-btn" title="Toggle Visibility">👁️</button>
+          </div>
+          <div id="dash-account-balance" class="stat-value gradient-text" data-balance="0.00">$0.00</div>
+          <div class="stat-subtext">
+            <span>Status:</span> <span class="badge badge-active">ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- Account Number Card -->
+        <div class="glass-panel stat-card accent-purple">
+          <div class="stat-label">
+            <span>ACCOUNT NUMBER</span>
+            <button id="copy-acc-number" class="copy-btn" title="Copy Number">📋 Copy</button>
+          </div>
+          <div id="dash-account-number" class="stat-value" style="font-size: 1.7rem; font-family: monospace; letter-spacing: 0.05em;">100000000001</div>
+          <div class="stat-subtext" id="dash-account-type">SAVINGS ACCOUNT</div>
+        </div>
+
+        <!-- Total Income Summary -->
+        <div class="glass-panel stat-card accent-emerald">
+          <div class="stat-label">
+            <span>TOTAL DEPOSITS</span>
+            <span>📥</span>
+          </div>
+          <div id="dash-total-deposits" class="stat-value" style="color: #34d399;">$0.00</div>
+          <div class="stat-subtext">Lifetime Total Credits</div>
+        </div>
+
+        <!-- Total Expenses Summary -->
+        <div class="glass-panel stat-card">
+          <div class="stat-label">
+            <span>TOTAL WITHDRAWALS</span>
+            <span>📤</span>
+          </div>
+          <div id="dash-total-withdrawals" class="stat-value" style="color: #fb7185;">$0.00</div>
+          <div class="stat-subtext">Lifetime Total Debits</div>
+        </div>
+      </div>
+
+      <!-- Quick Operations Action Bar -->
+      <div>
+        <h3 class="section-title" style="margin-bottom: 1rem;">Quick Operations</h3>
+        <div class="action-grid">
+          <div id="action-deposit-btn" class="glass-panel action-card">
+            <div class="action-icon icon-deposit">📥</div>
+            <div class="action-title">Deposit Money</div>
+          </div>
+          <div id="action-withdraw-btn" class="glass-panel action-card">
+            <div class="action-icon icon-withdraw">📤</div>
+            <div class="action-title">Withdraw Money</div>
+          </div>
+          <div id="action-transfer-btn" class="glass-panel action-card">
+            <div class="action-icon icon-transfer">💸</div>
+            <div class="action-title">Transfer Funds</div>
+          </div>
+          <div id="action-profile-btn" class="glass-panel action-card">
+            <div class="action-icon icon-profile">👤</div>
+            <div class="action-title">Update Profile</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction Audit History Section -->
+      <div class="glass-panel" style="padding: 1.75rem;">
+        <div class="section-header">
+          <h3 class="section-title">Transaction History</h3>
+          <div class="filter-group">
+            <button class="btn btn-primary btn-sm filter-btn" data-filter="ALL">All</button>
+            <button class="btn btn-outline btn-sm filter-btn" data-filter="DEPOSIT">Deposits</button>
+            <button class="btn btn-outline btn-sm filter-btn" data-filter="WITHDRAWAL">Withdrawals</button>
+            <button class="btn btn-outline btn-sm filter-btn" data-filter="TRANSFER">Transfers</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Timestamp</th>
+                <th>Description</th>
+                <th>Account Details</th>
+              </tr>
+            </thead>
+            <tbody id="tx-history-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ADMIN CONTROL DASHBOARD VIEW
+         ==================================================================== -->
+    <section id="admin-dashboard" class="dashboard-layout hidden">
+      <div class="dashboard-header">
+        <div>
+          <h2 class="user-welcome"><span class="gradient-text-purple">Administrator</span> Control Panel</h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">System Superuser Controls & System Analytics</p>
+        </div>
+      </div>
+
+      <!-- Admin Aggregate Metric Cards -->
+      <div class="stats-grid">
+        <div class="glass-panel stat-card">
+          <div class="stat-label">
+            <span>TOTAL BANK VAULT DEPOSITS</span>
+            <span>🏛️</span>
+          </div>
+          <div id="admin-vault-total" class="stat-value gradient-text-purple">$0.00</div>
+          <div class="stat-subtext">Sum of all customer account balances</div>
+        </div>
+
+        <div class="glass-panel stat-card accent-emerald">
+          <div class="stat-label">
+            <span>REGISTERED CUSTOMERS</span>
+            <span>👥</span>
+          </div>
+          <div id="admin-total-customers" class="stat-value">0</div>
+          <div class="stat-subtext">Active Customer User Accounts</div>
+        </div>
+
+        <div class="glass-panel stat-card">
+          <div class="stat-label">
+            <span>TOTAL TRANSACTIONS LOGGED</span>
+            <span>📊</span>
+          </div>
+          <div id="admin-total-transactions" class="stat-value">0</div>
+          <div class="stat-subtext">System Audit Stream Count</div>
+        </div>
+      </div>
+
+      <!-- Customer Directory Management -->
+      <div class="glass-panel" style="padding: 1.75rem;">
+        <div class="section-header">
+          <h3 class="section-title">Customer Directory</h3>
+          <div style="max-width: 320px; width: 100%;">
+            <input type="text" id="admin-search-input" class="form-control" placeholder="Search by name, email, or account #...">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Full Name</th>
+                <th>Account Number</th>
+                <th>Balance</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-customers-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- System Transactions Stream -->
+      <div class="glass-panel" style="padding: 1.75rem;">
+        <div class="section-header">
+          <h3 class="section-title">System Audit Stream</h3>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Flow (Sender ➔ Receiver)</th>
+                <th>Timestamp</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tx-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       MODALS & DIALOGS
+       ==================================================================== -->
+
+  <!-- 1. Customer Registration Modal -->
+  <div id="modal-register" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Open New Bank Account</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-register-customer">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="reg-fullname" class="form-control" placeholder="e.g. Alex Turner" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="alex@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="text" id="reg-phone" class="form-control" placeholder="9876543210" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <input type="text" id="reg-address" class="form-control" placeholder="Street Address, City, State" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Username</label>
+              <input type="text" id="reg-username" class="form-control" placeholder="alex_t" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" id="reg-password" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Account Type</label>
+              <select id="reg-account-type" class="form-control">
+                <option value="SAVINGS">SAVINGS</option>
+                <option value="CHECKING">CHECKING</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Initial Deposit ($)</label>
+              <input type="number" id="reg-initial-deposit" class="form-control" placeholder="500.00" min="10" step="0.01" required value="500.00">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Account & Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Deposit Modal -->
+  <div id="modal-deposit" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Deposit Money</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-deposit">
+        <div class="modal-body">
+          <label class="form-label">Quick Preset Amount</label>
+          <div class="quick-amount-grid">
+            <button type="button" class="chip-btn" data-amount="100" data-input="deposit-amount">+$100</button>
+            <button type="button" class="chip-btn" data-amount="500" data-input="deposit-amount">+$500</button>
+            <button type="button" class="chip-btn" data-amount="1000" data-input="deposit-amount">+$1,000</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deposit Amount ($)</label>
+            <input type="number" id="deposit-amount" class="form-control" placeholder="0.00" min="1" step="0.01" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Deposit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Withdraw Modal -->
+  <div id="modal-withdraw" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Withdraw Funds</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-withdraw">
+        <div class="modal-body">
+          <label class="form-label">Quick Preset Amount</label>
+          <div class="quick-amount-grid">
+            <button type="button" class="chip-btn" data-amount="50" data-input="withdraw-amount">-$50</button>
+            <button type="button" class="chip-btn" data-amount="100" data-input="withdraw-amount">-$100</button>
+            <button type="button" class="chip-btn" data-amount="500" data-input="withdraw-amount">-$500</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Withdrawal Amount ($)</label>
+            <input type="number" id="withdraw-amount" class="form-control" placeholder="0.00" min="1" step="0.01" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Withdrawal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Transfer Money Modal -->
+  <div id="modal-transfer" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Transfer Funds to Another Account</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-transfer">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Recipient's 12-Digit Account Number</label>
+            <input type="text" id="transfer-target-acc" class="form-control" placeholder="e.g. 100000000002" required maxlength="12">
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem;">
+              💡 Test Recipient Account #: <code style="color: var(--accent-cyan);">100000000002</code> (Jane Smith)
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transfer Amount ($)</label>
+            <input type="number" id="transfer-amount" class="form-control" placeholder="0.00" min="1" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Note / Description (Optional)</label>
+            <input type="text" id="transfer-note" class="form-control" placeholder="e.g. Project Fee Payment">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-accent">Execute Money Transfer ➔</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Digital Receipt Modal -->
+  <div id="modal-receipt" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Digital Transfer Receipt</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <div style="font-size: 3rem;">🎉</div>
+          <h4 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent-emerald);">Transfer Successful!</h4>
+        </div>
+        <div class="receipt-container">
+          <div class="receipt-row">
+            <span class="receipt-label">Transaction Ref:</span>
+            <span id="receipt-ref" class="receipt-val" style="font-family: monospace; color: var(--accent-cyan);">TRF-XXXXXX</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Amount Transferred:</span>
+            <span id="receipt-amount" class="receipt-val" style="color: #34d399; font-size: 1.1rem;">$0.00</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Sender Account:</span>
+            <span id="receipt-sender" class="receipt-val">100000000001</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Recipient Account:</span>
+            <span id="receipt-receiver" class="receipt-val">100000000002</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Timestamp:</span>
+            <span id="receipt-time" class="receipt-val">2026-08-01</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary modal-cancel-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Customer Profile Modal -->
+  <div id="modal-profile" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Update Profile Details</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-profile">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="prof-fullname" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="prof-email" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="text" id="prof-phone" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <input type="text" id="prof-address" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+</body>
+</html>
